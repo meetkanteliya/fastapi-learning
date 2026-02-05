@@ -2,6 +2,7 @@ from enum import Enum
 from pydantic import BaseModel, validator
 from datetime import date
 from typing import List
+from sqlmodel import SQLModel, Field
 
 class GenreURLChoices(str, Enum):
     ROCK = "rock"
@@ -15,7 +16,7 @@ class GenreChoices(str, Enum):
     METAL = "Metal"
     HIP_HOP = "Hip-Hop"
 
-class Album(BaseModel):
+class Albumbase(SQLModel):
     title: str
     release_date: date
 
